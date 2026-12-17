@@ -1,0 +1,19 @@
+Manifest-Version: 1.0
+Created-By: 1.6.0
+Specification-Title: Bukkit
+Main-Class: org.bukkit.craftbukkit.Main
+Specification-Version: unknown
+Specification-Vendor: Bukkit Team
+Implementation-Version: 1.0.0
+Implementation-Vendor: Project Hephaestus
+Sealed: true
+Implementation-Title: Project Hephaestus
+
+Name: net/bukkit/
+Sealed: true
+
+Name: com/bukkit/
+Sealed: true
+
+Name: org/bukkit/
+Sealed: true

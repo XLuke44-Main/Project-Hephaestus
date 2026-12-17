@@ -1,0 +1,79 @@
+package net.minecraft.server;
+
+import legacyminecraft.hephaestus.HephaestusConfig;
+import java.io.IOException;
+
+class NetworkWriterThread extends Thread {
+    private boolean fast;  
+    final NetworkManager a;
+
+    NetworkWriterThread(NetworkManager networkmanager, String s) {
+        super(s);
+        this.a = networkmanager;
+        this.fast = HephaestusConfig.getInstance().getBoolean("settings.faster-packets.enabled", true);  
+    }
+
+    public void run() {
+        Object object = NetworkManager.a;
+
+        synchronized (NetworkManager.a) {
+            ++NetworkManager.c;
+        }
+
+        while (true) {
+            boolean flag = false;
+
+            try {
+                flag = true;
+                if (!NetworkManager.a(this.a)) {
+                    flag = false;
+                    break;
+                }
+
+                while (NetworkManager.d(this.a)) {
+                    ;
+                }
+
+                if (!this.fast) {  
+                    try {
+                        sleep(100L);
+                    } catch (InterruptedException interruptedexception) {
+                        ;
+                    }
+                }
+
+                try {
+                    if (NetworkManager.e(this.a) != null) {
+                        NetworkManager.e(this.a).flush();
+                    }
+                } catch (IOException ioexception) {
+                    if (!NetworkManager.f(this.a)) {
+                        NetworkManager.a(this.a, (Exception) ioexception);
+                    }
+
+                }
+
+                if (this.fast) {  
+                    try {
+                        sleep(2L);
+                    } catch (InterruptedException interruptedexception) {
+                        ;
+                    }
+                }
+            } finally {
+                if (flag) {
+                    Object object1 = NetworkManager.a;
+
+                    synchronized (NetworkManager.a) {
+                        --NetworkManager.c;
+                    }
+                }
+            }
+        }
+
+        object = NetworkManager.a;
+        synchronized (NetworkManager.a) {
+            --NetworkManager.c;
+        }
+    }
+}
